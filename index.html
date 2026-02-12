@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FKS STORE | Premium Top Up</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            --gold-solid: #d4af37;
+            --dark-blue: #020a12;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --glass: rgba(255, 255, 255, 0.03);
+            --accent: #00d2ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #0d1b2a 0%, #020a12 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Background Animasi Nebula */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header Logo Super Mewah */
+        .header-brand {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .fks-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 5rem;
+            background: var(--gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.5));
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .store-name {
+            letter-spacing: 8px;
+            font-weight: 300;
+            color: #fcf6ba;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        /* Section Styling */
+        .section {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .section-header {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--gold-solid);
+            padding-left: 15px;
+            font-weight: 600;
+        }
+
+        /* Input Custom */
+        .input-group {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 15px;
+        }
+
+        input {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 15px;
+            border-radius: 12px;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--gold-solid);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Diamond Cards */
+        .diamond-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .dm-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .dm-card:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: scale(1.05);
+            border-color: var(--gold-solid);
+        }
+
+        .dm-card.active {
+            background: var(--gold);
+            color: black;
+            font-weight: bold;
+        }
+
+        .dm-card.active .price { color: #333; }
+
+        .dm-amount { font-size: 1.3rem; margin-bottom: 5px; }
+        .price { font-size: 0.9rem; color: var(--gold-solid); transition: 0.3s; }
+
+        /* Payment Icons */
+        .pay-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 15px;
+        }
+
+        .pay-card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 60px;
+            cursor: pointer;
+            filter: grayscale(100%) opacity(0.7);
+            transition: 0.3s;
+        }
+
+        .pay-card:hover, .pay-card.active {
+            filter: grayscale(0%) opacity(1);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(255,255,255,0.1);
+        }
+
+        .pay-card.active { border: 3px solid var(--gold-solid); }
+
+        .pay-card img { max-width: 100%; max-height: 100%; }
+
+        /* Order Button */
+        .btn-order {
+            width: 100%;
+            padding: 20px;
+            border-radius: 50px;
+            border: none;
+            background: var(--gold);
+            font-size: 1.2rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            color: #222;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+            transition: 0.3s;
+        }
+
+        .btn-order:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px;
+            opacity: 0.5;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 600px) {
+            .input-group { grid-template-columns: 1fr; }
+            .fks-logo { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header-brand">
+            <div class="fks-logo">FKS</div>
+            <div class="store-name">FanKun STORE</div>
+        </header>
+
+        <div class="section">
+            <h2 class="section-header">1. INFORMASI AKUN</h2>
+            <div class="input-group">
+                <input type="number" id="userid" placeholder="Masukkan User ID">
+                <input type="number" id="zoneid" placeholder="ID Zone">
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-header">2. PILIH NOMINAL DIAMOND</h2>
+            <div class="diamond-grid" id="dmGrid"></div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-header">3. METODE PEMBAYARAN</h2>
+            <div class="pay-grid" id="payGrid"></div>
+        </div>
+
+        <button class="btn-order" onclick="processOrder()">Beli Sekarang Secara Instan</button>
+        
+        <footer>
+            &copy; 2024 FANKUN STORE PREMIUM - WORLD CLASS TOP UP
+        </footer>
+    </div>
+
+    <script>
+        const diamonds = [
+            { name: "86 Diamonds", price: "Rp 20.000" },
+            { name: "172 Diamonds", price: "Rp 40.000" },
+            { name: "257 Diamonds", price: "Rp 60.000" },
+            { name: "344 Diamonds", price: "Rp 80.000" },
+            { name: "706 Diamonds", price: "Rp 160.000" },
+            { name: "1050 Diamonds", price: "Rp 235.000" },
+            { name: "2195 Diamonds", price: "Rp 480.000" },
+            { name: "3688 Diamonds", price: "Rp 800.000" }
+        ];
+
+        const payments = [
+            { name: "DANA", img: "https://upload.wikimedia.org/wikipedia/commons/7/72/Logo_dana_blue.svg" },
+            { name: "OVO", img: "https://upload.wikimedia.org/wikipedia/commons/e/eb/Logo_ovo_purple.svg" },
+            { name: "QRIS", img: "https://upload.wikimedia.org/wikipedia/commons/a/a2/Logo_QRIS.svg" },
+            { name: "GOPAY", img: "https://upload.wikimedia.org/wikipedia/commons/8/86/Gopay_logo.svg" }
+        ];
+
+        let selectedDM = null;
+        let selectedPay = null;
+
+        // Render Diamonds
+        const dmContainer = document.getElementById('dmGrid');
+        diamonds.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'dm-card';
+            div.innerHTML = `<div class="dm-amount">${item.name}</div><div class="price">${item.price}</div>`;
+            div.onclick = () => {
+                document.querySelectorAll('.dm-card').forEach(c => c.classList.remove('active'));
+                div.classList.add('active');
+                selectedDM = item;
+            };
+            dmContainer.appendChild(div);
+        });
+
+        // Render Payments
+        const payContainer = document.getElementById('payGrid');
+        payments.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'pay-card';
+            div.innerHTML = `<img src="${item.img}" alt="${item.name}">`;
+            div.onclick = () => {
+                document.querySelectorAll('.pay-card').forEach(c => c.classList.remove('active'));
+                div.classList.add('active');
+                selectedPay = item;
+            };
+            payContainer.appendChild(div);
+        });
+
+        function processOrder() {
+            const uid = document.getElementById('userid').value;
+            const zid = document.getElementById('zoneid').value;
+
+            if(!uid || !zid || !selectedDM || !selectedPay) {
+                alert("Lengkapi data Anda terlebih dahulu, Bosku!");
+                return;
+            }
+
+            const msg = `Halo FKS STORE!\n\nOrder Baru Nih:\nID: ${uid}(${zid})\nProduk: ${selectedDM.name}\nMetode: ${selectedPay.name}\n\nSegera diproses ya!`;
+            window.open(`https://wa.me/628123456789?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
